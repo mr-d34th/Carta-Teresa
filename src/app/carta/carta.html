@@ -1,0 +1,69 @@
+<main id="letter-content" class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pb-28 space-y-12 sm:space-y-16">
+  @for (v of verdades; track v.numero) {
+    <article
+      appReveal
+      [appMusicaZona]="!!v.final"
+      [id]="v.final ? 'verdad-9-final' : 'verdad-' + v.numero"
+      [class.farewell-chapter]="v.final"
+      class="chapter-reveal scroll-card-native paper-sheet rounded-2xl p-6 sm:p-11 md:p-14"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold/25 pb-4 mb-6">
+        <span class="uppercase tracking-[0.24em] text-xs font-serif text-burgundy font-semibold">
+          {{ v.capitulo }}
+        </span>
+        @if (!v.final) {
+          <span class="font-script text-2xl sm:text-3xl text-gold">Verdad {{ v.numero }}</span>
+        } @else {
+          <div class="flex items-center gap-2 bg-burgundy/10 border border-burgundy/20 rounded-full px-3.5 py-1">
+            <div class="flex items-end gap-1 h-4">
+              <span class="music-bar" [class.paused]="!musica.sonando()"></span>
+              <span class="music-bar" [class.paused]="!musica.sonando()"></span>
+              <span class="music-bar" [class.paused]="!musica.sonando()"></span>
+              <span class="music-bar" [class.paused]="!musica.sonando()"></span>
+            </div>
+            <span class="font-serif italic text-xs text-burgundy">
+              {{ musica.sonando() ? 'Sonando: Back to Friends — sombr' : 'En pausa' }}
+            </span>
+          </div>
+        }
+      </div>
+
+      <h2 class="font-serif italic text-2xl sm:text-3xl text-ink font-semibold mb-6 leading-snug">
+        {{ v.titulo }}
+      </h2>
+
+      <div class="lined-paper font-body text-base sm:text-lg text-ink/90 space-y-5 text-justify">
+        @for (p of v.parrafos; track $index) {
+          <p [class]="$first ? 'drop-cap' : (p.clase ?? '')" [innerHTML]="p.html"></p>
+        }
+      </div>
+
+      @if (v.final) {
+        <div class="ornament-divider my-8">
+          <span class="text-base">&#10086;</span>
+        </div>
+
+        <footer class="text-center space-y-2 pt-2">
+          <p class="font-serif italic text-base sm:text-lg text-inkSoft">
+            Con todo mi cariño, respeto y gratitud eterna,
+          </p>
+          <p class="font-script text-5xl sm:text-6xl text-burgundy pt-1">Jor</p>
+          <p class="text-sm sm:text-base font-serif italic text-inkSoft/90 pt-2">
+            Siempre te desearé lo mejor, Techita.
+          </p>
+
+          <div class="pt-8 flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              (click)="musica.reproducirDesdeInicio()"
+              (click)="volverInicio()"
+              class="rounded-full border border-gold/60 text-ink font-serif text-sm sm:text-base px-6 py-2.5 hover:bg-gold/10 transition"
+            >
+              Volver al inicio
+            </button>
+          </div>
+        </footer>
+      }
+    </article>
+  }
+</main>

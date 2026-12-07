@@ -1,13 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
-  <title>CartTere</title>
+  <title>Para Teresa — Nueve Verdades y una Despedida</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Tailwind (CDN, para prototipo) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Alex Brush"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['"Lora"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ink: '#231915',
+            inkSoft: '#4A3831',
+            parchment: '#FAF5EB',
+            parchmentDark: '#EFE5D1',
+            gold: '#C59B27',
+            goldLight: '#E8CC7A',
+            burgundy: '#7A2021',
+            burgundyDark: '#4D1112',
+            night: '#140E0C',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="selection:bg-gold/30 selection:text-ink">
   <app-root></app-root>
 </body>
 </html>
