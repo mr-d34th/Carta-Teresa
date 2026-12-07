@@ -28,6 +28,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/Carta-Teresa/",
               "budgets": [
                 {
                   "type": "initial",
